@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spy Code Generator</title>
+<style>
+    body {
+        background: radial-gradient(circle at center, #050505, #000000);
+        font-family: 'Courier New', monospace;
+        color: #0ff;
+        text-align: center;
+        padding-top: 100px;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 2em;
+        text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+        margin-bottom: 40px;
+        animation: pulseGlow 2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+        from { text-shadow: 0 0 8px #0ff, 0 0 18px #0ff; }
+        to { text-shadow: 0 0 20px #0ff, 0 0 40px #0ff; }
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 1.2em;
+        font-family: inherit;
+        background: transparent;
+        color: #0ff;
+        border: 2px solid #0ff;
+        cursor: pointer;
+        border-radius: 5px;
+        text-shadow: 0 0 5px #0ff;
+        transition: all 0.2s ease;
+        animation: pulseBtn 1.5s infinite alternate;
+    }
+
+    @keyframes pulseBtn {
+        from { box-shadow: 0 0 5px #0ff; }
+        to { box-shadow: 0 0 20px #0ff; }
+    }
+
+    button:hover {
+        background: rgba(0, 255, 255, 0.15);
+        box-shadow: 0 0 25px #0ff;
+    }
+
+    #status {
+        font-size: 1.2em;
+        margin-top: 30px;
+        min-height: 40px;
+        text-shadow: 0 0 5px #0ff;
+        animation: glitch 0.2s infinite;
+    }
+
+    #code {
+        font-size: 1.8em;
+        margin-top: 30px;
+        display: none;
+        animation: flicker 1s infinite alternate, glitch 0.3s infinite;
+    }
+
+    @keyframes flicker {
+        0%, 100% { opacity: 1; text-shadow: 0 0 10px #0ff, 0 0 25px #0ff; }
+        50% { opacity: 0.6; text-shadow: 0 0 3px #0ff; }
+    }
+
+    @keyframes glitch {
+        0% { transform: translate(0, 0); }
+        20% { transform: translate(-1px, 1px); }
+        40% { transform: translate(-1px, -1px); }
+        60% { transform: translate(1px, 1px); }
+        80% { transform: translate(1px, -1px); }
+        100% { transform: translate(0, 0); }
+    }
+
+    /* Background Scanlines */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(0,255,255,0.05),
+            rgba(0,255,255,0.05) 1px,
+            transparent 2px
+        );
+        animation: scan 3s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes scan {
+        from { background-position-y: 0; }
+        to { background-position-y: 100px; }
+    }
+
+    /* Particle background */
+    .particle {
+        position: absolute;
+        background: #0ff;
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+        from { transform: translateY(100vh) scale(0.5); }
+        to { transform: translateY(-10vh) scale(1); }
+    }
+
+    /* Vignette */
+    body::after {
+        content: '';
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        box-shadow: inset 0 0 150px rgba(0,0,0,0.8);
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>R&AW Secure Access Terminal</h1>
+<button id="generateBtn">Generate Code</button>
+
+<div id="status"></div>
+<div id="code">X9F4-K1Z8-Q7V3-B5M2-T0R6</div>
+
+<script>
+    const messages = [
+        "Collecting data packets...",
+        "Decrypting secure channel...",
+        "Tracing source nodes...",
+        "Bypassing firewalls...",
+        "Retrieving encrypted keys...",
+        "Validating checksum...",
+        "Server receiving data...",
+        "Depacking binary blocks..."
+    ];
+
+    const generateBtn = document.getElementById("generateBtn");
+    const statusLabel = document.getElementById("status");
+    const codeLabel = document.getElementById("code");
+
+    // Particle generator
+    for (let i = 0; i < 30; i++) {
+        let p = document.createElement("div");
+        p.classList.add("particle");
+        p.style.width = p.style.height = Math.random() * 4 + "px";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 5 + Math.random() * 10 + "s";
+        document.body.appendChild(p);
+    }
+
+    generateBtn.addEventListener("click", () => {
+        codeLabel.style.display = "none";
+        let i = 0;
+        const interval = setInterval(() => {
+            statusLabel.textContent = messages[i % messages.length];
+            i++;
+        }, 500);
+
+        setTimeout(() => {
+            clearInterval(interval);
+            statusLabel.textContent = "Code Generated:";
+            codeLabel.style.display = "block";
+        }, 5000);
+    });
+</script>
+
+</body>
+</html>
